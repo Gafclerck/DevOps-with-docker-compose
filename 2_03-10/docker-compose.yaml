@@ -17,6 +17,7 @@ services:
       - POSTGRES_DATABASE=example_db
     depends_on:
       - redis
+      - db
 
   redis:
     image: redis
@@ -28,4 +29,5 @@ services:
       POSTGRES_USER: example_user
       POSTGRES_PASSWORD: example_password
       POSTGRES_DB: example_db
-
+    volumes:
+      - ./database:/var/lib/postgresql
